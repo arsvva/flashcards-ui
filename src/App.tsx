@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
 interface Card {
@@ -40,32 +40,41 @@ function App() {
   };
 
   return (
-    <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
+    <div className="container">
       <h1>Карточки (Lab 7)</h1>
-
+      
       {!serverUrl ? (
         <div>
-          <h2>Введите адрес сервера (из ЛР6)</h2>
-          <input
-            type="text"
-            placeholder="http://localhost:8000"
-            value={inputUrl}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setInputUrl(e.target.value)}
-          />
-          <button onClick={saveUrl}>Подключиться</button>
+          <p style={{textAlign: 'center', color: '#6b7280', marginBottom: '15px'}}>Введите адрес сервера из ЛР6</p>
+          <div className="input-group">
+            <input 
+              type="text" 
+              placeholder="http://localhost:8000" 
+              value={inputUrl}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setInputUrl(e.target.value)}
+            />
+            <button onClick={saveUrl}>Подключиться</button>
+          </div>
         </div>
       ) : (
         <div>
-          <p>Текущий сервер: <b>{serverUrl}</b> <button onClick={() => { localStorage.removeItem('server_url'); setServerUrl(''); }}>Сменить</button></p>
-          {error && <p style={{ color: 'red' }}>{error}</p>}
-
-          <h2>Список карточек:</h2>
-          {cards.length === 0 ? <p>Карточек пока нет.</p> : (
-            <ul>
+          <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', fontSize: '14px', color: '#6b7280'}}>
+            <span>Сервер: <b>{serverUrl}</b></span>
+            <button style={{padding: '5px 10px', fontSize: '12px', backgroundColor: '#ef4444'}} onClick={() => { localStorage.removeItem('server_url'); setServerUrl(''); setCards([]); }}>Сменить</button>
+          </div>
+          
+          {error && <p style={{ color: '#ef4444', textAlign: 'center' }}>{error}</p>}
+          
+          <h2 style={{color: '#374151', fontSize: '20px', marginBottom: '15px'}}>Список карточек:</h2>
+          {cards.length === 0 ? <p style={{textAlign: 'center', color: '#9ca3af'}}>Карточек пока нет.</p> : (
+            <div>
               {cards.map((card: Card) => (
-                <li key={card.id}><b>{card.question}</b> - {card.answer}</li>
+                <div key={card.id} className="card-item">
+                  <div className="card-question">{card.question}</div>
+                  <div className="card-answer">{card.answer}</div>
+                </div>
               ))}
-            </ul>
+            </div>
           )}
         </div>
       )}
