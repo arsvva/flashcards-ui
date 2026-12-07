@@ -21,9 +21,18 @@ function App() {
     }
   }, []);
 
-  const fetchCards = async (url: string) => {
+const fetchCards = async (url: string) => {
     try {
       const response = await fetch(`${url}/cards`);
+      
+      // Если сервер вернул 404, значит карточек нет (или маршрут не найден)
+      // Мы не считаем это ошибкой подключения.
+      if (response.status === 404) {
+        setCards([]);
+        setError('');
+        return;
+      }
+
       if (!response.ok) throw new Error('Ошибка сервера');
       const data = await response.json();
       setCards(data);
